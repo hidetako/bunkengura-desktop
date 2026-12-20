@@ -24,6 +24,11 @@ win:
   target:
     - target: nsis
       arch: [x64]
+  # 発行元の電子署名。署名は scripts/sign.cjs が行う(署名の道具が無い手元のビルドでは何もしない)。
+  # 署名は SHA-256 の 1 回だけにする(既定では SHA-1 と合わせて 2 回呼ばれる)
+  signtoolOptions:
+    sign: ./scripts/sign.cjs
+    signingHashAlgorithms: [sha256]
 
 nsis:
   # 管理者権限なしで入れられるよう、ユーザー単位のインストールにする
